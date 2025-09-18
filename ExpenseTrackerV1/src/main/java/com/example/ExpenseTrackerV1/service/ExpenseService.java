@@ -4,10 +4,11 @@ package com.example.ExpenseTrackerV1.service;
 
 import com.example.ExpenseTrackerV1.dto.ExpenseDto;
 import com.example.ExpenseTrackerV1.dto.ExpenseResponseDto;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
-
+@Service
 public class ExpenseService implements IExpenseService{
     @Override
     public ExpenseResponseDto addExpense(ExpenseDto dto) {

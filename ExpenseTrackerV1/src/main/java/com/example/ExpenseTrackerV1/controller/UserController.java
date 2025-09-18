@@ -7,6 +7,8 @@ import com.example.ExpenseTrackerV1.dto.UserResponseDto;
 import com.example.ExpenseTrackerV1.entity.User;
 import com.example.ExpenseTrackerV1.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,6 +34,14 @@ public class UserController {
         User user = userService.getUserByEmail(email)
                 .orElseThrow(()-> new RuntimeException("User not found"));
         return ResponseEntity.ok(user);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<User> getCurrentUser(){
+        return userService.getCurrentUser()
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+
     }
 
 

@@ -6,10 +6,12 @@ import com.example.ExpenseTrackerV1.dto.UserRegistrationDto;
 import com.example.ExpenseTrackerV1.dto.UserResponseDto;
 import com.example.ExpenseTrackerV1.entity.User;
 import com.example.ExpenseTrackerV1.repositiory.IUserRepository;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
-
+@Service
 public class UserService implements IUserService{
     @Autowired
     private IUserRepository userRepository;
@@ -42,5 +44,14 @@ public class UserService implements IUserService{
     @Override
     public Optional<User> getUserByEmail(String email) {
         return userRepository.findByEmail(email);
+    }
+
+    public Optional<User> getCurrentUser(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if(auth==null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken){
+            return Optional.empty();
+        }
+        User user = (User) auth.getPrincipal();
+        return Optional.of(user);
     }
 }

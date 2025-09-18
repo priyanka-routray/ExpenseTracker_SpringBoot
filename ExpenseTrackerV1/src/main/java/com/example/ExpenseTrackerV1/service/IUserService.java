@@ -13,4 +13,5 @@ public interface IUserService {
     UserResponseDto register(UserRegistrationDto dto);
     String login(UserLoginDto dto);
     Optional<User> getUserByEmail(String email);
+    Optional<User> getCurrentUser();
 }
